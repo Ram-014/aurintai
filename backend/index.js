@@ -95,7 +95,7 @@ app.post('/api/ask', async (req, res) => {
   } catch (error) {
     console.error('Error calling Gemini API:', error);
     return res.status(500).json({ 
-      error: 'Something went wrong. Please try again.' 
+      error: error.message || 'Something went wrong. Please try again.' 
     });
   }
 });
